@@ -78,5 +78,21 @@
     "categoria": "Vestidos",
     "precio": 16.00,
     "imagen": "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=400"
+  },
+  {
+    "id": 11,
+    "nombre": "Gorra de Sol Ajustable",
+    "marca": "SportyMini",
+    "categoria": "Shorts",
+    "precio": 7.50,
+    "imagen": "https://images.unsplash.com/photo-1588850561407-ed78c282e89b?w=400"
+  },
+  {
+    "id": 12,
+    "nombre": "Zapatapatillas de Lona Suave",
+    "marca": "BabyKroiki",
+    "categoria": "Conjuntos",
+    "precio": 19.99,
+    "imagen": "https://images.unsplash.com/photo-1515347619252-60a4bf4fff4f?w=400"
   }
 ]

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catálogo de Ropa Infantil</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>PequeModas - Catálogo Infantil</h1>
+        <p>Encuentra la mejor ropa para los más pequeños</p>
+    </header>
+
+    <!-- Filtros interactivos requeridos -->
+    <section class="filtros">
+        <select id="filtroMarca">
+            <option value="">Todas las Marcas</option>
+            <option value="BabyKroiki">BabyKroiki</option>
+            <option value="LittleSunshine">LittleSunshine</option>
+            <option value="RainKids">RainKids</option>
+            <option value="SweetDreams">SweetDreams</option>
+            <option value="EcoKids">EcoKids</option>
+            <option value="SportyMini">SportyMini</option>
+        </select>
+
+        <select id="filtroCategoria">
+            <option value="">Todas las Categorías</option>
+            <option value="Conjuntos">Conjuntos</option>
+            <option value="Vestidos">Vestidos</option>
+            <option value="Abrigos">Abrigos</option>
+            <option value="Pantalones">Pantalones</option>
+            <option value="Pijamas">Pijamas</option>
+            <option value="Camisetas">Camisetas</option>
+            <option value="Shorts">Shorts</option>
+        </select>
+
+        <input type="number" id="filtroPrecio" placeholder="Precio máximo ($)" min="0" step="1">
+    </section>
+
+    <!-- Contenedor donde se cargarán las tarjetas dinámicamente -->
+    <main id="catalogo" class="contenedor-catalogo">
+        <!-- Los productos se inyectarán aquí mediante JavaScript -->
+    </main>
+
+    <script>
+        let productosGlobal = [];
+
+        // 1. Cargar el archivo JSON al iniciar la página
+        fetch('catalogo.json')
+            .then(response => response.json())
+            .then(data => {
+                productosGlobal = data;
+                mostrarProductos(productosGlobal);
+            })
+            .catch(error => console.error('Error al cargar el catálogo:', error));
+
+        // 2. Función para pintar las tarjetas en el HTML
+        function mostrarProductos(productos) {
+            const contenedor = document.getElementById('catalogo');
+            contenedor.innerHTML = '';
+
+            if (productos.length === 0) {
+                contenedor.innerHTML = '<p style="grid-column: 1/-1; text-align: center;">No se encontraron productos con esos filtros.</p>';
+                return;
+            }
+
+            productos.forEach(p => {
+                const tarjeta = document.createElement('div');
+                tarjeta.classList.add('tarjeta');
+                tarjeta.innerHTML = `
+                    <img src="${p.imagen}" alt="${p.nombre}">
+                    <div class="info-tarjeta">
+                        <h3>${p.nombre}</h3>
+                        <span class="marca">Marca: ${p.marca}</span>
+                        <span class="categoria">Categoría: ${p.categoria}</span>
+                        <span class="precio">$${p.precio.toFixed(2)}</span>
+                    </div>
+                `;
+                contenedor.appendChild(tarjeta);
+            });
+        }
+
+        // 3. Lógica de filtrado en tiempo real
+        function filtrarProductos() {
+            const marcaSeleccionada = document.getElementById('filtroMarca').value;
+            const categoriaSeleccionada = document.getElementById('filtroCategoria').value;
+            const precioMaximo = parseFloat(document.getElementById('filtroPrecio').value);
+
+            const filtrados = productosGlobal.filter(p => {
+                const cumpleMarca = marcaSeleccionada === "" || p.marca === marcaSeleccionada;
+                const cumpleCategoria = categoriaSeleccionada === "" || p.categoria === categoriaSeleccionada;
+                const cumplePrecio = isNaN(precioMaximo) || p.precio <= precioMaximo;
+
+                return cumpleMarca && cumpleCategoria && cumplePrecio;
+            });
+
+            mostrarProductos(filtrados);
+        }
+
+        // Escuchar eventos de cambio en los filtros
+        document.getElementById('filtroMarca').addEventListener('change', filtrarProductos);
+        document.getElementById('filtroCategoria').addEventListener('change', filtrarProductos);
+        document.getElementById('filtroPrecio').addEventListener('input', filtrarProductos);
+    </script>
+</body>
+</html>

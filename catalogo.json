@@ -1,0 +1,82 @@
+[
+  {
+    "id": 1,
+    "nombre": "Conjunto de Algodón Dinosaurio",
+    "marca": "BabyKroiki",
+    "categoria": "Conjuntos",
+    "precio": 18.50,
+    "imagen": "https://images.unsplash.com/photo-1522771930-78848d9293e8?w=400"
+  },
+  {
+    "id": 2,
+    "nombre": "Vestido Floral de Verano",
+    "marca": "LittleSunshine",
+    "categoria": "Vestidos",
+    "precio": 15.00,
+    "imagen": "https://images.unsplash.com/photo-1518831959646-742c3a14ebf7?w=400"
+  },
+  {
+    "id": 3,
+    "nombre": "Chaqueta Impermeable con Capucha",
+    "marca": "RainKids",
+    "categoria": "Abrigos",
+    "precio": 25.00,
+    "imagen": "https://images.unsplash.com/photo-1543332164-6e82f355badc?w=400"
+  },
+  {
+    "id": 4,
+    "nombre": "Pantalón Denim Jogger",
+    "marca": "BabyKroiki",
+    "categoria": "Pantalones",
+    "precio": 14.20,
+    "imagen": "https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?w=400"
+  },
+  {
+    "id": 5,
+    "nombre": "Pijama de Franela Estrellas",
+    "marca": "SweetDreams",
+    "categoria": "Pijamas",
+    "precio": 12.00,
+    "imagen": "https://images.unsplash.com/photo-1596870230751-ebdfce98ec42?w=400"
+  },
+  {
+    "id": 6,
+    "nombre": "Camiseta Básica de Algodón",
+    "marca": "EcoKids",
+    "categoria": "Camisetas",
+    "precio": 8.50,
+    "imagen": "https://images.unsplash.com/photo-1581092335397-9583fe92d232?w=400"
+  },
+  {
+    "id": 7,
+    "nombre": "Short Deportivo Multiuso",
+    "marca": "SportyMini",
+    "categoria": "Shorts",
+    "precio": 9.99,
+    "imagen": "https://images.unsplash.com/photo-1519457431-44ccd64a579b?w=400"
+  },
+  {
+    "id": 8,
+    "nombre": "Abrigo de Lana con Orejitas",
+    "marca": "RainKids",
+    "categoria": "Abrigos",
+    "precio": 28.00,
+    "imagen": "https://images.unsplash.com/photo-1622290291468-a28f7a7dc6a8?w=400"
+  },
+  {
+    "id": 9,
+    "nombre": "Overol de Mezclilla Clásico",
+    "marca": "LittleSunshine",
+    "categoria": "Pantalones",
+    "precio": 22.50,
+    "imagen": "https://images.unsplash.com/photo-1542838132-92c53300491e?w=400"
+  },
+  {
+    "id": 10,
+    "nombre": "Falda Tutu de Tul con Brillos",
+    "marca": "SweetDreams",
+    "categoria": "Vestidos",
+    "precio": 16.00,
+    "imagen": "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=400"
+  }
+]
